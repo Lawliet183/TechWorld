@@ -97,6 +97,14 @@
         "clientRole": false,
         "containerId": "jhipster",
         "attributes": {}
+      },
+      {
+        "name": "ROLE_CLIENTE",
+        "description": "Los clientes de nuestra app."
+      },
+      {
+        "name": "ROLE_VENDEDOR",
+        "description": "Los vendedores de nuestra app."
       }
     ],
     "client": {

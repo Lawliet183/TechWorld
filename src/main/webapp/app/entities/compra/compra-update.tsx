@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { getEntities as getProveedors } from 'app/entities/proveedor/proveedor.reducer';
+import { getUsers } from 'app/shared/reducers/user-management';
 
 import { createEntity, getEntity, reset, updateEntity } from './compra.reducer';
 
@@ -18,6 +19,7 @@ export const CompraUpdate = () => {
   const { id } = useParams<'id'>();
   const isNew = id === undefined;
 
+  const users = useAppSelector(state => state.userManagement.users);
   const proveedors = useAppSelector(state => state.proveedor.entities);
   const compraEntity = useAppSelector(state => state.compra.entity);
   const loading = useAppSelector(state => state.compra.loading);
@@ -35,6 +37,7 @@ export const CompraUpdate = () => {
       dispatch(getEntity(id));
     }
 
+    dispatch(getUsers({}));
     dispatch(getProveedors({}));
   }, []);
 
@@ -55,6 +58,7 @@ export const CompraUpdate = () => {
     const entity = {
       ...compraEntity,
       ...values,
+      usuario: users.find(it => it.id.toString() === values.usuario?.toString()),
       proveedor: proveedors.find(it => it.id.toString() === values.proveedor?.toString()),
     };
 
@@ -70,6 +74,7 @@ export const CompraUpdate = () => {
       ? {}
       : {
           ...compraEntity,
+          usuario: compraEntity?.usuario?.id,
           proveedor: compraEntity?.proveedor?.id,
         };
 
@@ -120,6 +125,22 @@ export const CompraUpdate = () => {
                   validate: v => isNumber(v) || translate('entity.validation.number'),
                 }}
               />
+              <ValidatedField
+                id="compra-usuario"
+                name="usuario"
+                data-cy="usuario"
+                label={translate('techWorldApp.compra.usuario')}
+                type="select"
+              >
+                <option value="" key="0" />
+                {users
+                  ? users.map(otherEntity => (
+                      <option value={otherEntity.id} key={otherEntity.id}>
+                        {otherEntity.login}
+                      </option>
+                    ))
+                  : null}
+              </ValidatedField>
               <ValidatedField
                 id="compra-proveedor"
                 name="proveedor"

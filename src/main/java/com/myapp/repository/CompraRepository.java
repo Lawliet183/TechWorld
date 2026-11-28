@@ -14,6 +14,9 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface CompraRepository extends JpaRepository<Compra, Long> {
+    @Query("select compra from Compra compra where compra.usuario.login = ?#{authentication.name}")
+    List<Compra> findByUsuarioIsCurrentUser();
+
     default Optional<Compra> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
@@ -27,14 +30,14 @@ public interface CompraRepository extends JpaRepository<Compra, Long> {
     }
 
     @Query(
-        value = "select compra from Compra compra left join fetch compra.proveedor",
+        value = "select compra from Compra compra left join fetch compra.usuario left join fetch compra.proveedor",
         countQuery = "select count(compra) from Compra compra"
     )
     Page<Compra> findAllWithToOneRelationships(Pageable pageable);
 
-    @Query("select compra from Compra compra left join fetch compra.proveedor")
+    @Query("select compra from Compra compra left join fetch compra.usuario left join fetch compra.proveedor")
     List<Compra> findAllWithToOneRelationships();
 
-    @Query("select compra from Compra compra left join fetch compra.proveedor where compra.id =:id")
+    @Query("select compra from Compra compra left join fetch compra.usuario left join fetch compra.proveedor where compra.id =:id")
     Optional<Compra> findOneWithToOneRelationships(@Param("id") Long id);
 }

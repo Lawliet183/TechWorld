@@ -27,6 +27,7 @@
     <include file="config/liquibase/changelog/20231220231849_added_entity_Compra.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231220231949_added_entity_DetalleCompra.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20231220231349_added_entity_constraints_Cliente.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231220231549_added_entity_constraints_Producto.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231220231649_added_entity_constraints_Venta.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231220231749_added_entity_constraints_DetalleVenta.xml" relativeToChangelogFile="false"/>

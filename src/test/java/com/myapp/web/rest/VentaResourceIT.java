@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.myapp.IntegrationTest;
 import com.myapp.domain.Venta;
+import com.myapp.repository.UserRepository;
 import com.myapp.repository.VentaRepository;
 import com.myapp.service.VentaService;
 import com.myapp.service.dto.VentaDTO;
@@ -64,6 +65,9 @@ class VentaResourceIT {
 
     @Autowired
     private VentaRepository ventaRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Mock
     private VentaRepository ventaRepositoryMock;

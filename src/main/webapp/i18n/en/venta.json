@@ -21,6 +21,7 @@
       "fechaVenta": "Fecha Venta",
       "total": "Total",
       "detalles": "Detalles",
+      "usuario": "Usuario",
       "cliente": "Cliente"
     }
   }

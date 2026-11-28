@@ -44,7 +44,7 @@ public class DetalleVenta implements Serializable {
 
     @ManyToOne(optional = false)
     @NotNull
-    @JsonIgnoreProperties(value = { "detalleses", "cliente" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "detalleses", "usuario", "cliente" }, allowSetters = true)
     private Venta venta;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

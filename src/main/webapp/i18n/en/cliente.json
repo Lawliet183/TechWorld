@@ -23,6 +23,7 @@
       "telefono": "Telefono",
       "email": "Email",
       "fechaRegistro": "Fecha Registro",
+      "user": "User",
       "ventas": "Ventas"
     }
   }

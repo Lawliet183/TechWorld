@@ -48,6 +48,10 @@ export const CompraDetail = () => {
           </dt>
           <dd>{compraEntity.total}</dd>
           <dt>
+            <Translate contentKey="techWorldApp.compra.usuario">Usuario</Translate>
+          </dt>
+          <dd>{compraEntity.usuario ? compraEntity.usuario.login : ''}</dd>
+          <dt>
             <Translate contentKey="techWorldApp.compra.proveedor">Proveedor</Translate>
           </dt>
           <dd>{compraEntity.proveedor ? compraEntity.proveedor.nombre : ''}</dd>

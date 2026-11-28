@@ -32,6 +32,8 @@ public class ClienteDTO implements Serializable {
     @NotNull
     private Instant fechaRegistro;
 
+    private UserDTO user;
+
     public Long getId() {
         return id;
     }
@@ -80,6 +82,14 @@ public class ClienteDTO implements Serializable {
         this.fechaRegistro = fechaRegistro;
     }
 
+    public UserDTO getUser() {
+        return user;
+    }
+
+    public void setUser(UserDTO user) {
+        this.user = user;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -111,6 +121,7 @@ public class ClienteDTO implements Serializable {
             ", telefono='" + getTelefono() + "'" +
             ", email='" + getEmail() + "'" +
             ", fechaRegistro='" + getFechaRegistro() + "'" +
+            ", user=" + getUser() +
             "}";
     }
 }

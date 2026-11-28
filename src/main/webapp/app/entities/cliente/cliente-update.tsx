@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
+import { getUsers } from 'app/shared/reducers/user-management';
 import { convertDateTimeFromServer, convertDateTimeToServer, displayDefaultDateTime } from 'app/shared/util/date-utils';
 
 import { createEntity, getEntity, reset, updateEntity } from './cliente.reducer';
@@ -18,6 +19,7 @@ export const ClienteUpdate = () => {
   const { id } = useParams<'id'>();
   const isNew = id === undefined;
 
+  const users = useAppSelector(state => state.userManagement.users);
   const clienteEntity = useAppSelector(state => state.cliente.entity);
   const loading = useAppSelector(state => state.cliente.loading);
   const updating = useAppSelector(state => state.cliente.updating);
@@ -33,6 +35,8 @@ export const ClienteUpdate = () => {
     } else {
       dispatch(getEntity(id));
     }
+
+    dispatch(getUsers({}));
   }, []);
 
   useEffect(() => {
@@ -50,6 +54,7 @@ export const ClienteUpdate = () => {
     const entity = {
       ...clienteEntity,
       ...values,
+      user: users.find(it => it.id.toString() === values.user?.toString()),
     };
 
     if (isNew) {
@@ -67,6 +72,7 @@ export const ClienteUpdate = () => {
       : {
           ...clienteEntity,
           fechaRegistro: convertDateTimeFromServer(clienteEntity.fechaRegistro),
+          user: clienteEntity?.user?.id,
         };
 
   return (
@@ -149,6 +155,16 @@ export const ClienteUpdate = () => {
                   required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
+              <ValidatedField id="cliente-user" name="user" data-cy="user" label={translate('techWorldApp.cliente.user')} type="select">
+                <option value="" key="0" />
+                {users
+                  ? users.map(otherEntity => (
+                      <option value={otherEntity.id} key={otherEntity.id}>
+                        {otherEntity.login}
+                      </option>
+                    ))
+                  : null}
+              </ValidatedField>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/cliente" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;

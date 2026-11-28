@@ -39,7 +39,7 @@ public class DetalleCompra implements Serializable {
 
     @ManyToOne(optional = false)
     @NotNull
-    @JsonIgnoreProperties(value = { "detalleses", "proveedor" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "detalleses", "usuario", "proveedor" }, allowSetters = true)
     private Compra compra;
 
     @ManyToOne(optional = false)

@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.myapp.IntegrationTest;
 import com.myapp.domain.Compra;
 import com.myapp.repository.CompraRepository;
+import com.myapp.repository.UserRepository;
 import com.myapp.service.CompraService;
 import com.myapp.service.dto.CompraDTO;
 import com.myapp.service.mapper.CompraMapper;
@@ -64,6 +65,9 @@ class CompraResourceIT {
 
     @Autowired
     private CompraRepository compraRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Mock
     private CompraRepository compraRepositoryMock;

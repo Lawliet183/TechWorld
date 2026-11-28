@@ -7,7 +7,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.myapp.IntegrationTest;
+import com.myapp.repository.UserRepository;
 import com.myapp.security.AuthoritiesConstants;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -27,6 +29,9 @@ import org.springframework.transaction.annotation.Transactional;
 class AccountResourceIT {
 
     @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
     private MockMvc restAccountMockMvc;
 
     @Autowired
@@ -34,6 +39,12 @@ class AccountResourceIT {
 
     @Autowired
     ClientRegistration clientRegistration;
+
+    @AfterEach
+    void cleanup() {
+        // Remove the user synced from the IdP
+        userRepository.findOneByLogin(TEST_USER_LOGIN).ifPresent(userRepository::delete);
+    }
 
     @Test
     @Transactional
@@ -47,6 +58,7 @@ class AccountResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.login").value(TEST_USER_LOGIN))
+            .andExpect(jsonPath("$.email").value("john.doe@jhipster.com"))
             .andExpect(jsonPath("$.authorities").value(AuthoritiesConstants.ADMIN));
     }
 

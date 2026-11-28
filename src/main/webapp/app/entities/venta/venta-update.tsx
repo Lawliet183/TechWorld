@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { getEntities as getClientes } from 'app/entities/cliente/cliente.reducer';
+import { getUsers } from 'app/shared/reducers/user-management';
 
 import { createEntity, getEntity, reset, updateEntity } from './venta.reducer';
 
@@ -18,6 +19,7 @@ export const VentaUpdate = () => {
   const { id } = useParams<'id'>();
   const isNew = id === undefined;
 
+  const users = useAppSelector(state => state.userManagement.users);
   const clientes = useAppSelector(state => state.cliente.entities);
   const ventaEntity = useAppSelector(state => state.venta.entity);
   const loading = useAppSelector(state => state.venta.loading);
@@ -35,6 +37,7 @@ export const VentaUpdate = () => {
       dispatch(getEntity(id));
     }
 
+    dispatch(getUsers({}));
     dispatch(getClientes({}));
   }, []);
 
@@ -55,6 +58,7 @@ export const VentaUpdate = () => {
     const entity = {
       ...ventaEntity,
       ...values,
+      usuario: users.find(it => it.id.toString() === values.usuario?.toString()),
       cliente: clientes.find(it => it.id.toString() === values.cliente?.toString()),
     };
 
@@ -70,6 +74,7 @@ export const VentaUpdate = () => {
       ? {}
       : {
           ...ventaEntity,
+          usuario: ventaEntity?.usuario?.id,
           cliente: ventaEntity?.cliente?.id,
         };
 
@@ -120,6 +125,22 @@ export const VentaUpdate = () => {
                   validate: v => isNumber(v) || translate('entity.validation.number'),
                 }}
               />
+              <ValidatedField
+                id="venta-usuario"
+                name="usuario"
+                data-cy="usuario"
+                label={translate('techWorldApp.venta.usuario')}
+                type="select"
+              >
+                <option value="" key="0" />
+                {users
+                  ? users.map(otherEntity => (
+                      <option value={otherEntity.id} key={otherEntity.id}>
+                        {otherEntity.login}
+                      </option>
+                    ))
+                  : null}
+              </ValidatedField>
               <ValidatedField
                 id="venta-cliente"
                 name="cliente"

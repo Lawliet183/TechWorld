@@ -53,9 +53,13 @@ public class Cliente implements Serializable {
     @Column(name = "fecha_registro", nullable = false)
     private Instant fechaRegistro;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(unique = true)
+    private User user;
+
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "cliente")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "detalleses", "cliente" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "detalleses", "usuario", "cliente" }, allowSetters = true)
     private Set<Venta> ventases = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -136,6 +140,19 @@ public class Cliente implements Serializable {
 
     public void setFechaRegistro(Instant fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
+    }
+
+    public User getUser() {
+        return this.user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Cliente user(User user) {
+        this.setUser(user);
+        return this;
     }
 
     public Set<Venta> getVentases() {

@@ -21,6 +21,7 @@
       "fechaCompra": "Fecha Compra",
       "total": "Total",
       "detalles": "Detalles",
+      "usuario": "Usuario",
       "proveedor": "Proveedor"
     }
   }

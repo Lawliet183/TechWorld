@@ -135,6 +135,9 @@ export const Cliente = () => {
                   <Translate contentKey="techWorldApp.cliente.fechaRegistro">Fecha Registro</Translate>{' '}
                   <FontAwesomeIcon icon={getSortIconByFieldName('fechaRegistro')} />
                 </th>
+                <th>
+                  <Translate contentKey="techWorldApp.cliente.user">User</Translate> <FontAwesomeIcon icon="sort" />
+                </th>
                 <th />
               </tr>
             </thead>
@@ -153,6 +156,7 @@ export const Cliente = () => {
                   <td>
                     {cliente.fechaRegistro ? <TextFormat type="date" value={cliente.fechaRegistro} format={APP_DATE_FORMAT} /> : null}
                   </td>
+                  <td>{cliente.user ? cliente.user.login : ''}</td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/cliente/${cliente.id}`} variant="info" size="sm" data-cy="entityDetailsButton">

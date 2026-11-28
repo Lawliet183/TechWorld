@@ -31,6 +31,14 @@
       "relationshipType": "one-to-many"
     },
     {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "usuario",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    },
+    {
       "otherEntityField": "nombre",
       "otherEntityName": "proveedor",
       "otherEntityRelationshipName": "compras",

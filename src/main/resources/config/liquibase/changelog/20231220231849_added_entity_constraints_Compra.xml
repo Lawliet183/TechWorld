@@ -10,6 +10,13 @@
     -->
     <changeSet id="20231220231849-2" author="jhipster">
 
+        <addForeignKeyConstraint baseColumnNames="usuario_id"
+                                 baseTableName="compra"
+                                 constraintName="fk_compra__usuario_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
         <addForeignKeyConstraint baseColumnNames="proveedor_id"
                                  baseTableName="compra"
                                  constraintName="fk_compra__proveedor_id"

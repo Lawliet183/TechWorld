@@ -60,7 +60,7 @@ public class Proveedor implements Serializable {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "proveedor")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "detalleses", "proveedor" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "detalleses", "usuario", "proveedor" }, allowSetters = true)
     private Set<Compra> comprases = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

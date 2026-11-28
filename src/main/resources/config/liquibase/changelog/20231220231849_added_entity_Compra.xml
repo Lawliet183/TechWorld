@@ -20,6 +20,9 @@
             <column name="total" type="decimal(21,2)">
                 <constraints nullable="false" />
             </column>
+            <column name="usuario_id" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
             <column name="proveedor_id" type="bigint">
                 <constraints nullable="true" />
             </column>

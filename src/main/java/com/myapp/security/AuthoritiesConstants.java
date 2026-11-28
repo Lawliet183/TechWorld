@@ -11,5 +11,9 @@ public final class AuthoritiesConstants {
 
     public static final String ANONYMOUS = "ROLE_ANONYMOUS";
 
+    public static final String CLIENTE = "ROLE_CLIENTE";
+
+    public static final String VENDEDOR = "ROLE_VENDEDOR";
+
     private AuthoritiesConstants() {}
 }

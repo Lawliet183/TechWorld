@@ -45,6 +45,9 @@ public class Compra implements Serializable {
     private Set<DetalleCompra> detalleses = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
+    private User usuario;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "productoses", "comprases" }, allowSetters = true)
     private Proveedor proveedor;
 
@@ -117,6 +120,19 @@ public class Compra implements Serializable {
     public Compra removeDetalles(DetalleCompra detalleCompra) {
         this.detalleses.remove(detalleCompra);
         detalleCompra.setCompra(null);
+        return this;
+    }
+
+    public User getUsuario() {
+        return this.usuario;
+    }
+
+    public void setUsuario(User user) {
+        this.usuario = user;
+    }
+
+    public Compra usuario(User user) {
+        this.setUsuario(user);
         return this;
     }
 

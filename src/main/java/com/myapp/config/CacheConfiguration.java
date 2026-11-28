@@ -39,6 +39,11 @@ public class CacheConfiguration {
     @Bean
     public JCacheManagerCustomizer cacheManagerCustomizer() {
         return cm -> {
+            createCache(cm, com.myapp.repository.UserRepository.USERS_BY_LOGIN_CACHE);
+            createCache(cm, com.myapp.repository.UserRepository.USERS_BY_EMAIL_CACHE);
+            createCache(cm, com.myapp.domain.User.class.getName());
+            createCache(cm, com.myapp.domain.Authority.class.getName());
+            createCache(cm, com.myapp.domain.User.class.getName() + ".authorities");
             createCache(cm, com.myapp.domain.Cliente.class.getName());
             createCache(cm, com.myapp.domain.Cliente.class.getName() + ".ventases");
             createCache(cm, com.myapp.domain.Proveedor.class.getName());

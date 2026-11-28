@@ -45,7 +45,10 @@ public class Venta implements Serializable {
     private Set<DetalleVenta> detalleses = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "ventases" }, allowSetters = true)
+    private User usuario;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "ventases" }, allowSetters = true)
     private Cliente cliente;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -117,6 +120,19 @@ public class Venta implements Serializable {
     public Venta removeDetalles(DetalleVenta detalleVenta) {
         this.detalleses.remove(detalleVenta);
         detalleVenta.setVenta(null);
+        return this;
+    }
+
+    public User getUsuario() {
+        return this.usuario;
+    }
+
+    public void setUsuario(User user) {
+        this.usuario = user;
+    }
+
+    public Venta usuario(User user) {
+        this.setUsuario(user);
         return this;
     }
 

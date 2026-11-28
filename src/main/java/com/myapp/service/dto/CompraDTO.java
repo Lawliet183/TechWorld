@@ -21,6 +21,8 @@ public class CompraDTO implements Serializable {
     @DecimalMin(value = "0")
     private BigDecimal total;
 
+    private UserDTO usuario;
+
     private ProveedorDTO proveedor;
 
     public Long getId() {
@@ -45,6 +47,14 @@ public class CompraDTO implements Serializable {
 
     public void setTotal(BigDecimal total) {
         this.total = total;
+    }
+
+    public UserDTO getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(UserDTO usuario) {
+        this.usuario = usuario;
     }
 
     public ProveedorDTO getProveedor() {
@@ -83,6 +93,7 @@ public class CompraDTO implements Serializable {
             "id=" + getId() +
             ", fechaCompra='" + getFechaCompra() + "'" +
             ", total=" + getTotal() +
+            ", usuario=" + getUsuario() +
             ", proveedor=" + getProveedor() +
             "}";
     }

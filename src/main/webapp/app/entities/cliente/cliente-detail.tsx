@@ -65,6 +65,10 @@ export const ClienteDetail = () => {
           <dd>
             {clienteEntity.fechaRegistro ? <TextFormat value={clienteEntity.fechaRegistro} type="date" format={APP_DATE_FORMAT} /> : null}
           </dd>
+          <dt>
+            <Translate contentKey="techWorldApp.cliente.user">User</Translate>
+          </dt>
+          <dd>{clienteEntity.user ? clienteEntity.user.login : ''}</dd>
         </dl>
         <Button as={Link as any} to="/cliente" replace variant="info" data-cy="entityDetailsBackButton">
           <FontAwesomeIcon icon="arrow-left" />{' '}

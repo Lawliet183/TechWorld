@@ -69,6 +69,15 @@ relationship OneToMany {
   Cliente{ventas} to @OnDelete("SET NULL") Venta{cliente(nombre)}
 }
 
+relationship OneToOne {
+  Cliente{user(login)} to User with builtInEntity
+}
+
+relationship ManyToOne {
+  Venta{usuario(login)} to User with builtInEntity
+  Compra{usuario(login)} to User with builtInEntity
+}
+
 dto * with mapstruct
 service * with serviceClass
 paginate * with pagination
