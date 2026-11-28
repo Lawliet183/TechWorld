@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20231220231949"
+  },
+  "applications": ["TechWorld"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cantidad",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "precioCompra",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "name": "DetalleCompra",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "compra",
+      "otherEntityRelationshipName": "detalles",
+      "relationshipName": "compra",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "producto",
+      "otherEntityRelationshipName": "detalleCompras",
+      "relationshipName": "producto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,74 @@
+application {
+  config {
+    baseName TechWorld
+    applicationType monolith
+    buildTool maven
+    clientFramework react
+    packageName com.myapp
+    authenticationType oauth2
+    devDatabaseType h2Disk
+    prodDatabaseType postgresql
+    cacheProvider ehcache
+  }
+  entities *
+}
+
+entity Cliente {
+  nombre String maxlength(100) required
+  direccion String maxlength(255) required
+  telefono String maxlength(20) required
+  email String maxlength(100) required
+  fechaRegistro Instant required
+}
+
+entity Proveedor {
+  nombre String maxlength(100) required
+  direccion String maxlength(255) required
+  telefono String maxlength(20) required
+  email String maxlength(100) required
+  fechaRegistro Instant required
+}
+
+entity Producto {
+  nombre String maxlength(100) required
+  descripcion String
+  precioCompra BigDecimal required min(0)
+  porcentajeGanancia BigDecimal required min(0)
+  precioVenta BigDecimal required min(0)
+  stock Integer required min(0)
+  stockMinimo Integer required min(0)
+}
+
+entity Venta {
+  fechaVenta LocalDate required
+  total BigDecimal required min(0)
+}
+
+entity DetalleVenta {
+  cantidad Integer required min(1)
+  precioUnitario BigDecimal required min(0)
+}
+
+entity Compra {
+  fechaCompra LocalDate required
+  total BigDecimal required min(0)
+}
+
+entity DetalleCompra {
+  cantidad Integer required min(1)
+  precioCompra BigDecimal required min(0)
+}
+
+relationship OneToMany {
+  Proveedor{productos} to @OnDelete("CASCADE") Producto{proveedor(nombre) required}
+  Proveedor{compras} to @OnDelete("SET NULL") Compra{proveedor(nombre)}
+  Compra{detalles} to @OnDelete("CASCADE") DetalleCompra{compra required}
+  Producto{detalleCompras} to @OnDelete("RESTRICT") DetalleCompra{producto(nombre) required}
+  Producto{detalleVentas} to @OnDelete("RESTRICT") DetalleVenta{producto(nombre) required}
+  Venta{detalles} to @OnDelete("CASCADE") DetalleVenta{venta required}
+  Cliente{ventas} to @OnDelete("SET NULL") Venta{cliente(nombre)}
+}
+
+dto * with mapstruct
+service * with serviceClass
+paginate * with pagination

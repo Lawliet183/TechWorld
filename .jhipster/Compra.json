@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20231220231849"
+  },
+  "applications": ["TechWorld"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaCompra",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "total",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "name": "Compra",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "options": {
+        "onDelete": "CASCADE"
+      },
+      "otherEntityName": "detalleCompra",
+      "otherEntityRelationshipName": "compra",
+      "relationshipName": "detalles",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "proveedor",
+      "otherEntityRelationshipName": "compras",
+      "relationshipName": "proveedor",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

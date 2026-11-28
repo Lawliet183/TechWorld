@@ -1,0 +1,19 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "oauth2",
+    "baseName": "TechWorld",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "react",
+    "creationTimestamp": 1703113969997,
+    "devDatabaseType": "h2Disk",
+    "entities": ["Cliente", "Proveedor", "Producto", "Venta", "DetalleVenta", "Compra", "DetalleCompra"],
+    "jhipsterVersion": "9.4.0",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1703114389000,
+    "nativeLanguage": "en",
+    "packageName": "com.myapp",
+    "prodDatabaseType": "postgresql"
+  }
+}
