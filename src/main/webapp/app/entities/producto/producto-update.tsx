@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
 import { Translate, ValidatedField, ValidatedForm, isNumber, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -11,6 +11,9 @@ import { getEntities as getProveedors } from 'app/entities/proveedor/proveedor.r
 import { createEntity, getEntity, reset, updateEntity } from './producto.reducer';
 
 export const ProductoUpdate = () => {
+  const [precioCompra, setPrecioCompra] = useState<number>(0);
+  const [porcentajeGanancia, setPorcentajeGanancia] = useState<number>(0);
+
   const dispatch = useAppDispatch();
 
   const navigate = useNavigate();
@@ -27,6 +30,13 @@ export const ProductoUpdate = () => {
   const handleClose = () => {
     navigate(`/producto${location.search}`);
   };
+
+  useEffect(() => {
+    if (!isNew && productoEntity) {
+      setPrecioCompra(Number(productoEntity.precioCompra ?? 0));
+      setPorcentajeGanancia(Number(productoEntity.porcentajeGanancia ?? 0));
+    }
+  }, [isNew, productoEntity]);
 
   useEffect(() => {
     if (isNew) {
@@ -67,6 +77,7 @@ export const ProductoUpdate = () => {
     const entity = {
       ...productoEntity,
       ...values,
+      precioVenta: calculatedPrecioVenta,
       proveedor: proveedors.find(it => it.id.toString() === values.proveedor?.toString()),
     };
 
@@ -77,13 +88,18 @@ export const ProductoUpdate = () => {
     }
   };
 
-  const defaultValues = () =>
-    isNew
-      ? {}
-      : {
-          ...productoEntity,
-          proveedor: productoEntity?.proveedor?.id,
-        };
+  const defaultValues = useMemo(
+    () =>
+      isNew
+        ? {}
+        : {
+            ...productoEntity,
+            proveedor: productoEntity?.proveedor?.id,
+          },
+    [isNew, productoEntity],
+  );
+
+  const calculatedPrecioVenta = Number((precioCompra * (1 + porcentajeGanancia / 100)).toFixed(2));
 
   return (
     <div>
@@ -99,7 +115,7 @@ export const ProductoUpdate = () => {
           {loading ? (
             <p>Loading...</p>
           ) : (
-            <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
+            <ValidatedForm mode="all" defaultValues={defaultValues} onSubmit={saveEntity}>
               {!isNew && (
                 <ValidatedField
                   name="id"
@@ -134,6 +150,7 @@ export const ProductoUpdate = () => {
                 name="precioCompra"
                 data-cy="precioCompra"
                 type="text"
+                onInput={(e: React.FormEvent<HTMLInputElement>) => setPrecioCompra(parseFloat(e.currentTarget.value) || 0)}
                 validate={{
                   required: { value: true, message: translate('entity.validation.required') },
                   min: { value: 0, message: translate('entity.validation.min', { min: 0 }) },
@@ -146,6 +163,7 @@ export const ProductoUpdate = () => {
                 name="porcentajeGanancia"
                 data-cy="porcentajeGanancia"
                 type="text"
+                onInput={(e: React.FormEvent<HTMLInputElement>) => setPorcentajeGanancia(parseFloat(e.currentTarget.value) || 0)}
                 validate={{
                   required: { value: true, message: translate('entity.validation.required') },
                   min: { value: 0, message: translate('entity.validation.min', { min: 0 }) },
@@ -158,6 +176,8 @@ export const ProductoUpdate = () => {
                 name="precioVenta"
                 data-cy="precioVenta"
                 type="text"
+                value={calculatedPrecioVenta}
+                readOnly
                 validate={{
                   required: { value: true, message: translate('entity.validation.required') },
                   min: { value: 0, message: translate('entity.validation.min', { min: 0 }) },

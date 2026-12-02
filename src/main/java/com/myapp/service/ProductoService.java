@@ -4,6 +4,8 @@ import com.myapp.domain.Producto;
 import com.myapp.repository.ProductoRepository;
 import com.myapp.service.dto.ProductoDTO;
 import com.myapp.service.mapper.ProductoMapper;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,6 +40,7 @@ public class ProductoService {
      */
     public ProductoDTO save(ProductoDTO productoDTO) {
         LOG.debug("Request to save Producto : {}", productoDTO);
+        calcularPrecioVenta(productoDTO);
         Producto producto = productoMapper.toEntity(productoDTO);
         producto = productoRepository.save(producto);
         return productoMapper.toDto(producto);
@@ -51,6 +54,7 @@ public class ProductoService {
      */
     public ProductoDTO update(ProductoDTO productoDTO) {
         LOG.debug("Request to update Producto : {}", productoDTO);
+        calcularPrecioVenta(productoDTO);
         Producto producto = productoMapper.toEntity(productoDTO);
         producto = productoRepository.save(producto);
         return productoMapper.toDto(producto);
@@ -117,5 +121,13 @@ public class ProductoService {
     public void delete(Long id) {
         LOG.debug("Request to delete Producto : {}", id);
         productoRepository.deleteById(id);
+    }
+
+    private void calcularPrecioVenta(ProductoDTO dto) {
+        if (dto.getPrecioCompra() != null && dto.getPorcentajeGanancia() != null) {
+            BigDecimal factor = BigDecimal.ONE.add(dto.getPorcentajeGanancia().divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
+            BigDecimal precioVenta = dto.getPrecioCompra().multiply(factor).setScale(2, RoundingMode.HALF_UP);
+            dto.setPrecioVenta(precioVenta);
+        }
     }
 }
